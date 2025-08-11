@@ -1,0 +1,20 @@
+# This is the API version for the Service object.
+apiVersion: v1
+# The kind of Kubernetes object this is.
+kind: Service
+# Metadata for the Service.
+metadata:
+  name: kids-app-service
+# The specification for the Service.
+spec:
+  # The selector for finding which Pods to route traffic to.
+  selector:
+    app: kids-app
+  # The type of Service. LoadBalancer exposes the service externally.
+  type: LoadBalancer
+  ports:
+    # The port that the Service will listen on.
+    - protocol: TCP
+      port: 80
+      # The port on the Pods to forward traffic to.
+      targetPort: 3000

@@ -1,0 +1,32 @@
+# This is the API version for the Deployment object.
+apiVersion: apps/v1
+# The kind of Kubernetes object this is.
+kind: Deployment
+# Metadata for the Deployment.
+metadata:
+  name: kids-app-deployment
+  labels:
+    app: kids-app
+# The specification for the Deployment.
+spec:
+  # The number of replica Pods to run.
+  replicas: 2
+  # The selector for finding which Pods to manage.
+  selector:
+    matchLabels:
+      app: kids-app
+  # The template for the Pods that will be created.
+  template:
+    metadata:
+      labels:
+        app: kids-app
+    # The specification for the containers in the Pod.
+    spec:
+      containers:
+      - name: kids-app-container
+        # Replace 'your-dockerhub-username' with your actual Docker Hub username.
+        # This is the image that will be pulled to run in the container.
+        image: your-dockerhub-username/kids-app:latest
+        ports:
+        # The port that the container will expose.
+        - containerPort: 3000
